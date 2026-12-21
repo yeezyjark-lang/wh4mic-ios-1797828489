@@ -1,0 +1,16 @@
+name: Wh4Mic
+options: {bundleIdPrefix: local.wh4mic}
+targets:
+  Wh4Mic:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources: [Sources]
+    info:
+      path: Info.plist
+      properties:
+        UILaunchScreen: {}
+        NSMicrophoneUsageDescription: Para enviar tu voz a tu PC.
+        NSLocalNetworkUsageDescription: Para encontrar tu PC en la red local.
+        NSBonjourServices: [_wh4mic._udp]
+        UIBackgroundModes: [audio]

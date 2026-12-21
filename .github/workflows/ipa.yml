@@ -1,0 +1,15 @@
+name: ipa
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          brew install xcodegen
+          cd ios && xcodegen
+          xcodebuild -project Wh4Mic.xcodeproj -scheme Wh4Mic -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+          mkdir Payload && cp -r build/Build/Products/Release-iphoneos/Wh4Mic.app Payload/
+          zip -r Wh4Mic.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with: {name: Wh4Mic-sin-firmar, path: ios/Wh4Mic.ipa}
